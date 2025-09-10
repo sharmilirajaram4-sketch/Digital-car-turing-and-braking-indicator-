@@ -1,0 +1,31 @@
+/* Digital Car Turning and Braking Indicator
+   Arduino UNO/Nano + LEDs + Push Buttons
+*/
+
+const int leftLED = 8;
+const int rightLED = 9;
+const int brakeLED = 10;
+
+const int leftBtn = 2;
+const int rightBtn = 3;
+const int brakeBtn = 4;
+const int hazardBtn = 5;
+
+void setup() {
+  pinMode(leftLED, OUTPUT);
+  pinMode(rightLED, OUTPUT);
+  pinMode(brakeLED, OUTPUT);
+
+  pinMode(leftBtn, INPUT_PULLUP);
+  pinMode(rightBtn, INPUT_PULLUP);
+  pinMode(brakeBtn, INPUT_PULLUP);
+  pinMode(hazardBtn, INPUT_PULLUP);
+}
+
+void loop() {
+  bool left = !digitalRead(leftBtn);     // button pressed = LOW
+  bool right = !digitalRead(rightBtn);
+  bool brake = !digitalRead(brakeBtn);
+  bool hazard = !digitalRead(hazardBtn);
+
+  // Brake indicator
